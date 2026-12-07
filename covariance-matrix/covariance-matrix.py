@@ -6,7 +6,6 @@ def covariance_matrix(X: list) -> np.ndarray:
     """
     # Write code here
     M = np.asarray(X, dtype=np.float64)
-    mean = np.mean(X)
     n_samples = M.shape[0]
     mean = np.mean(M, axis=0)
     centered = M - mean
