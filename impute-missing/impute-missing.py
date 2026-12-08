@@ -21,10 +21,7 @@ def impute_missing(X: list, strategy: str = "mean") -> np.ndarray:
     else:
         raise ValueError(f"Unsupported strategy: {strategy!r}. Expected 'mean' or 'median'.")
 
-    if arr.ndim == 1:
-        arr[mask] = fill
-    else:
-        rows, cols = np.nonzero(mask)
-        arr[rows, cols] = fill[cols]
+    if arr.ndim > 1:
+        fill = np.asarray(fill).reshape(1, -1)
 
-    return arr
+    return np.where(mask, fill, arr)
