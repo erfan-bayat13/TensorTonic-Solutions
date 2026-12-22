@@ -5,7 +5,4 @@ def dot_product(x: list, y: list) -> float:
     Returns the dot product as a float.
     """
     # Write code here
-    tot = 0
-    for i in range(len(x)):
-        tot = tot + x[i] * y[i]
-    return tot
+    return float(sum(a*b for a,b in zip(x,y,strict=True)))
