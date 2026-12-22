@@ -1,12 +1,9 @@
 import numpy as np
 
-def dot_product(x, y):
+def dot_product(x: list, y: list) -> float:
     """
-    Compute the dot product of two 1D arrays x and y.
-    Must return a float.
+    Returns the dot product as a float.
     """
-    # Write code here
-    x = np.asarray(x)
-    y = np.asarray(y)
-
-    return float(np.dot(x, y))
+    if len(x) != len(y):
+        raise ValueError("Wrong")
+    return float(sum(a * b for a,b in zip(x,y, strict=True)))
