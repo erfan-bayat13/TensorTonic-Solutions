@@ -5,8 +5,7 @@ def dot_product(x: list, y: list) -> float:
     Returns the dot product as a float.
     """
     # Write code here
-    ## np.dot
-    x = np.asarray(x, dtype=np.float64)
-    y = np.asarray(y, dtype=np.float64)
-
-    return float(x @ y) ##np.inner
+    tot = 0
+    for i in range(len(x)):
+        tot = tot + x[i] * y[i]
+    return tot
